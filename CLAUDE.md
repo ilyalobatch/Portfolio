@@ -78,7 +78,9 @@ assets/              image sources for `npm run images` (not deployed)
 ## Particles
 
 - `components/particles/ParticleField.tsx` renders the fixed canvas and loads `engine/` with a dynamic `import()`
-  after `load` + idle, so three.js is a separate chunk. It skips data saver and missing WebGL 2.
+  after `load`, on the first interaction (or 3.5 s without one), at an idle moment, so three.js is a separate chunk
+  and its startup never competes with loading (it used to push CI's Lighthouse blocking time over budget). It skips
+  data saver and slow or missing WebGL 2.
 - One shape per section (`data-chapter` on each `<Chapter>` picks it): orbit rings (hero), globe, layers, staircase
   (a step per role), browser windows (one per project), graduation cap, paper plane. Counts come from the content.
 - The hero rings follow the `[data-orbit]` element and its CSS `--R1`; the inner ring uses `ORBIT_INNER_RATIO`

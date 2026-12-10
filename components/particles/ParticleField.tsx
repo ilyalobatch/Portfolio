@@ -12,9 +12,15 @@ interface ParticleFieldProps {
   projectCount: number;
 }
 
-/** The longest the field waits for an idle moment after load, and its delay where idle callbacks don't exist. */
+/** The longest the field waits for an idle moment, and its delay where idle callbacks don't exist. */
 const IDLE_TIMEOUT_MS = 2000;
 const NO_IDLE_DELAY_MS = 200;
+/**
+ * The field starts on the visitor's first interaction after load, or after this long without one. Starting three.js
+ * (parsing it and building the shapes) is heavy, so it waits until the page has finished loading and settled.
+ */
+const START_EVENTS = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
+const START_WITHOUT_INTERACTION_MS = 3500;
 
 type NavigatorWithConnection = Navigator & { connection?: { saveData?: boolean } };
 
@@ -33,29 +39,44 @@ function hasFastWebGL(): boolean {
   return gl !== null;
 }
 
-/** Runs `task` once the page has loaded and the browser is idle, so the field never competes with the content. */
-function afterLoadAndIdle(task: () => void): () => void {
+/**
+ * Runs `task` after the page has loaded, then on the first interaction (or after a while without one), at an idle
+ * moment: the field never competes with loading the content or with the page becoming interactive.
+ */
+function whenSettled(task: () => void): () => void {
   let idle = 0;
   let timer = 0;
-  const schedule = () => {
+  let fallback = 0;
+  const stopWaiting = () => {
+    START_EVENTS.forEach((type) => removeEventListener(type, ready));
+    clearTimeout(fallback);
+  };
+  function ready() {
+    stopWaiting();
     if (typeof window.requestIdleCallback === "function") {
       idle = requestIdleCallback(task, { timeout: IDLE_TIMEOUT_MS });
     } else {
       timer = window.setTimeout(task, NO_IDLE_DELAY_MS); // Safari has no idle callbacks
     }
+  }
+  const loaded = () => {
+    START_EVENTS.forEach((type) => addEventListener(type, ready, { once: true, passive: true }));
+    fallback = window.setTimeout(ready, START_WITHOUT_INTERACTION_MS);
   };
-  if (document.readyState === "complete") schedule();
-  else addEventListener("load", schedule, { once: true });
+  if (document.readyState === "complete") loaded();
+  else addEventListener("load", loaded, { once: true });
   return () => {
-    removeEventListener("load", schedule);
+    removeEventListener("load", loaded);
+    stopWaiting();
     if (idle) cancelIdleCallback(idle);
     clearTimeout(timer);
   };
 }
 
 /**
- * The particle field behind the page. Decorative: the canvas stays empty until the page has loaded, and stays empty
- * without WebGL 2 or with data saver on. three.js lives in ./engine, loaded on demand as its own chunk.
+ * The particle field behind the page. Decorative: the canvas stays empty until the page has loaded and settled,
+ * and stays empty without fast WebGL 2 or with data saver on. three.js lives in ./engine, loaded on demand as its own
+ * chunk.
  */
 export function ParticleField({ orbit, roleCount, projectCount }: ParticleFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -83,7 +104,7 @@ export function ParticleField({ orbit, roleCount, projectCount }: ParticleFieldP
       if (!root.classList.contains(GL_CLASS)) withoutField(); // the engine couldn't start (no usable WebGL 2)
     };
     // If the engine chunk fails to load, the page simply goes without the field.
-    const cancel = afterLoadAndIdle(() => void start().catch(withoutField));
+    const cancel = whenSettled(() => void start().catch(withoutField));
 
     return () => {
       disposed = true;
