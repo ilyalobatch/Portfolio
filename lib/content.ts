@@ -1,7 +1,37 @@
+// Site-wide settings. Set NEXT_PUBLIC_SITE_URL when the site moves to its own domain.
+export const site = {
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://ilya-lobach.netlify.app").replace(/\/$/, ""),
+  title: "Illia Lobach — Full-Stack Engineer",
+  description:
+    "Full-stack engineer: React, Next.js and TypeScript, .NET and Node.js, AI agents, MCP and integrations, e-commerce.",
+  headline: "React, Next.js & TypeScript · .NET & Node.js · AI agents, MCP & integrations · E-commerce",
+  keywords: [
+    "Full-Stack Engineer",
+    "React",
+    "Next.js",
+    "TypeScript",
+    ".NET",
+    "Node.js",
+    "MCP",
+    "AI agents",
+    "E-commerce",
+    "Shopify",
+    "Odesa",
+    "Remote",
+  ],
+};
+
 export const profile = {
   name: "Illia Lobach",
+  firstName: "Illia",
+  lastName: "Lobach",
+  // Other spellings people search for (domain, Telegram and email use "Ilya").
+  alternateNames: ["Ilya Lobach", "Ilya Lobatch"],
   role: "Full-Stack Engineer",
   location: "Odesa, Ukraine · Remote",
+  city: "Odesa",
+  countryCode: "UA",
+  techLine: "React · Next.js · TypeScript · .NET · Node.js · AI agents & MCP · E-commerce",
   tagline:
     "I ship complete products: component SDKs and micro-frontends, backend APIs, payments and integrations, and the AI tooling that ties them together.",
   links: {
@@ -65,8 +95,7 @@ export const projects: Project[] = [
   {
     title: "AI agent tooling",
     category: "AI · Platform",
-    summary:
-      "Tools that let AI agents work directly with a workflow platform, plus AI-assisted data import.",
+    summary: "Tools that let AI agents work directly with a workflow platform, plus AI-assisted data import.",
     points: [
       "MCP server tools for managing groups, workflows and asset types",
       "Spreadsheet import that matches columns to fields automatically",
@@ -78,8 +107,7 @@ export const projects: Project[] = [
   {
     title: "Multilingual online store",
     category: "E-commerce · OpenCart",
-    summary:
-      "Took over a legacy tea shop and turned it into a fast, reliable store in three languages.",
+    summary: "Took over a legacy tea shop and turned it into a fast, reliable store in three languages.",
     points: [
       "One-page checkout with live carrier pricing and online payments",
       "Full SEO pass: clean URLs, structured data, sitemap",
@@ -91,8 +119,7 @@ export const projects: Project[] = [
   {
     title: "Made-to-order Shopify store",
     category: "E-commerce · Shopify",
-    summary:
-      "A curtain and drapery store built code-first, so the owner runs it without a developer.",
+    summary: "A curtain and drapery store built code-first, so the owner runs it without a developer.",
     points: [
       "Catalog, metafields and metaobjects seeded by scripts that are safe to re-run",
       "Nothing hardcoded: every piece of content is editable in the admin",
@@ -127,11 +154,7 @@ export const projects: Project[] = [
     title: "Wish-fulfilment marketplace",
     category: "Marketplace",
     summary: "A platform where people share wishes and others fulfil them.",
-    points: [
-      "Stripe payments and webhooks",
-      "Supabase Postgres and auth",
-      "Product integrations with major retailers",
-    ],
+    points: ["Stripe payments and webhooks", "Supabase Postgres and auth", "Product integrations with major retailers"],
     tech: ["Node.js", "Supabase", "Stripe", "Vercel"],
   },
   {

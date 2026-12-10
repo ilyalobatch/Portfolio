@@ -7,7 +7,7 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {profile.name}
         </p>
-        <a href="#top" className="hover:text-white">
+        <a href="#top" className="inline-block py-2 hover:text-white">
           Back to top ↑
         </a>
       </div>

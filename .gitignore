@@ -31,3 +31,9 @@ dist-ssr
 out
 next-env.d.ts
 *.tsbuildinfo
+
+# Local session notes
+HANDOFF.md
+
+# Lighthouse CI reports
+.lighthouseci

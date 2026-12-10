@@ -38,8 +38,8 @@ export default function Projects() {
   return (
     <Section id="work" eyebrow="Selected work" title="Case studies">
       <p className="-mt-6 mb-10 max-w-2xl text-muted">
-        Production work across enterprise platforms, AI tooling and e-commerce. Client names are left out; details
-        are available on request.
+        Production work across enterprise platforms, AI tooling and e-commerce. Client names are left out; details are
+        available on request.
       </p>
       <div className="grid gap-5 md:grid-cols-2">
         {featured.map((p, i) => (

@@ -1,5 +1,10 @@
-import Image from "next/image";
 import { profile } from "@/lib/content";
+
+// Pre-sized files from `npm run images`. Static export can't resize images at request time,
+// so a plain <picture> serves AVIF/WebP directly.
+const widths = [256, 384, 512, 640];
+const srcSet = (ext: string) => widths.map((w) => `/images/portrait-${w}.${ext} ${w}w`).join(", ");
+const sizes = "(min-width: 640px) 256px, 208px";
 
 export default function Hero() {
   return (
@@ -17,13 +22,11 @@ export default function Hero() {
             </span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{profile.tagline}</p>
-          <p className="mt-4 font-mono text-sm text-soft/80">
-            React · Next.js · TypeScript · .NET · Node.js · AI agents & MCP · E-commerce
-          </p>
+          <p className="mt-4 font-mono text-sm text-soft/80">{profile.techLine}</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a
               href="#work"
-              className="rounded-lg bg-accent px-5 py-3 text-sm font-medium text-white transition hover:bg-accent/90"
+              className="rounded-lg bg-accent-strong px-5 py-3 text-sm font-medium text-white transition hover:bg-accent-strong/85"
             >
               View my work
             </a>
@@ -36,15 +39,24 @@ export default function Hero() {
           </div>
         </div>
         <div className="relative mx-auto md:mx-0">
-          <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-accent/40 to-sky-400/20 blur-2xl" aria-hidden />
-          <Image
-            src="/my-photo.png"
-            alt="Portrait of Illia Lobach"
-            width={260}
-            height={260}
-            priority
-            className="relative size-52 rounded-full border border-line object-cover sm:size-64"
+          <div
+            className="absolute -inset-3 rounded-full bg-gradient-to-tr from-accent/40 to-sky-400/20 blur-2xl"
+            aria-hidden
           />
+          <picture>
+            <source type="image/avif" srcSet={srcSet("avif")} sizes={sizes} />
+            <img
+              src="/images/portrait-512.webp"
+              srcSet={srcSet("webp")}
+              sizes={sizes}
+              alt={`Portrait of ${profile.name}`}
+              width={256}
+              height={256}
+              fetchPriority="high"
+              decoding="async"
+              className="relative size-52 rounded-full border border-line object-cover sm:size-64"
+            />
+          </picture>
         </div>
       </div>
     </section>

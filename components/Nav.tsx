@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { profile } from "@/lib/content";
 
 const links = [
   { href: "#about", label: "About" },
@@ -11,6 +12,25 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    // The mobile menu only exists below the `sm` breakpoint; close it if the window grows past that.
+    const wide = window.matchMedia("(min-width: 640px)");
+    const onWide = () => wide.matches && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/75 backdrop-blur-md">
@@ -19,7 +39,7 @@ export default function Nav() {
           <span className="grid size-8 place-items-center rounded-lg bg-accent/15 font-mono text-sm text-accent-soft">
             IL
           </span>
-          <span>Illia Lobach</span>
+          <span>{profile.name}</span>
         </a>
 
         <ul className="hidden items-center gap-8 text-sm sm:flex">
@@ -33,6 +53,7 @@ export default function Nav() {
         </ul>
 
         <button
+          ref={toggleRef}
           type="button"
           className="rounded-md p-2 text-soft sm:hidden"
           aria-expanded={open}

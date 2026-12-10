@@ -7,8 +7,9 @@ function List({ items }: { items: TimelineItem[] }) {
     <ol className="relative space-y-8 border-l border-line pl-6">
       {items.map((it, i) => (
         <li key={it.title + it.period}>
+          {/* Outside <Reveal>: its transform would make the dot position against the block, not the line. */}
+          <span className="absolute -left-[5px] mt-2 size-2.5 rounded-full border-2 border-ink bg-accent" aria-hidden />
           <Reveal delay={i * 50}>
-            <span className="absolute -left-[5px] mt-2 size-2.5 rounded-full border-2 border-ink bg-accent" aria-hidden />
             <p className="font-mono text-xs text-muted">{it.period}</p>
             <h4 className="mt-1 font-semibold text-white">{it.title}</h4>
             <p className="text-sm text-accent-soft">{it.context}</p>
