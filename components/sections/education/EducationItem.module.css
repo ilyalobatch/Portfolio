@@ -1,0 +1,136 @@
+/* The qualification badge: violet for a master's degree, blue for a bachelor's, amber for a certificate. */
+.qualification {
+  padding: 2px 9px;
+  border: 1px solid rgb(145 94 255 / 0.4);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-soft);
+  background: rgb(145 94 255 / 0.18);
+}
+
+.bachelor {
+  border-color: rgb(86 204 242 / 0.4);
+  color: #9fe9ff;
+  background: rgb(86 204 242 / 0.12);
+}
+
+.certificate {
+  border-color: rgb(245 175 25 / 0.4);
+  color: #ffd98a;
+  background: rgb(245 175 25 / 0.12);
+}
+
+.school {
+  margin-top: 3px;
+  font-size: 13.5px;
+  color: var(--color-muted);
+}
+
+.school a {
+  font-weight: 600;
+  color: var(--color-soft);
+  text-decoration: underline;
+  text-decoration-color: rgb(145 94 255 / 0.5);
+  text-underline-offset: 3px;
+}
+
+.school a:hover {
+  color: #fff;
+  text-decoration-color: var(--color-violet);
+}
+
+.school svg {
+  margin-left: 3px;
+  font-size: 12px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--color-muted);
+}
+
+.meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta svg {
+  color: var(--color-violet);
+}
+
+.studied {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.studied svg {
+  font-size: 14px;
+  color: var(--color-violet);
+}
+
+/* Scoped to the row so it wins over the list's own margin whatever the stylesheet order. */
+.entry .points {
+  margin-top: 6px;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.topics li {
+  padding: 3px 9px;
+  border: 1px solid rgb(145 94 255 / 0.22);
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: #cfc9f0;
+  background: rgb(145 94 255 / 0.1);
+}
+
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(145 94 255 / 0.15);
+  font-size: 12.5px;
+}
+
+.related b {
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.related a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid rgb(0 206 168 / 0.3);
+  border-radius: 999px;
+  color: #8ff0dc;
+  background: rgb(0 206 168 / 0.1);
+  transition: background 0.2s;
+}
+
+.related a:hover {
+  background: rgb(0 206 168 / 0.2);
+}

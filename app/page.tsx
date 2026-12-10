@@ -1,33 +1,39 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Projects from "@/components/Projects";
-import Timeline from "@/components/Timeline";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import RevealObserver from "@/components/RevealObserver";
+import type { ComponentType } from "react";
+import { ParticleField } from "@/components/particles/ParticleField";
+import { Contact } from "@/components/sections/contact/Contact";
+import { Education } from "@/components/sections/education/Education";
+import { Experience } from "@/components/sections/experience/Experience";
+import { Hero } from "@/components/sections/hero/Hero";
+import { Overview } from "@/components/sections/overview/Overview";
+import { Projects } from "@/components/sections/projects/Projects";
+import { Stack } from "@/components/sections/stack/Stack";
+import { hero, projects, roles, sectionOrder, type SectionKey } from "@/content";
+import { MAIN_ID } from "@/lib/anchors";
 import { jsonLdScript, profileJsonLd } from "@/lib/seo";
+import styles from "./page.module.css";
+
+// Each chapter's component; the order comes from the content (sectionOrder).
+const SECTIONS: Record<SectionKey, ComponentType> = {
+  hero: Hero,
+  about: Overview,
+  stack: Stack,
+  work: Experience,
+  projects: Projects,
+  education: Education,
+  contact: Contact,
+};
 
 export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(profileJsonLd()) }} />
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-sm focus:text-white"
-      >
-        Skip to content
-      </a>
-      <Nav />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <Hero />
-        <About />
-        <Projects />
-        <Timeline />
-        <Contact />
+      <ParticleField orbit={hero.orbit} roleCount={roles.length} projectCount={projects.length} />
+      <main id={MAIN_ID} tabIndex={-1} className={styles.main}>
+        {sectionOrder.map((key) => {
+          const Section = SECTIONS[key];
+          return <Section key={key} />;
+        })}
       </main>
-      <Footer />
-      <RevealObserver />
     </>
   );
 }

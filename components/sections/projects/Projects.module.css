@@ -1,0 +1,12 @@
+.list {
+  display: grid;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* On wide screens the heading and cards keep to the left; the particle block (one shape per project) sits right. */
+@media (min-width: 1101px) {
+  .narrow {
+    max-width: 62%;
+  }
+}

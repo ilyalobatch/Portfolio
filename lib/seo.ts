@@ -1,4 +1,5 @@
-import { education, profile, site, stack } from "./content";
+import { education, profile, site, stackGroups } from "@/content";
+import { portraitImage } from "./images";
 
 // schema.org data for search engines: a profile page about one person.
 export function profileJsonLd() {
@@ -22,7 +23,7 @@ export function profileJsonLd() {
       jobTitle: profile.role,
       description: profile.tagline,
       url: pageUrl,
-      image: `${site.url}/images/portrait-640.webp`,
+      image: `${site.url}${portraitImage().src}`,
       email: `mailto:${profile.links.email}`,
       sameAs: [profile.links.linkedin, profile.links.telegram],
       address: {
@@ -30,8 +31,8 @@ export function profileJsonLd() {
         addressLocality: profile.city,
         addressCountry: profile.countryCode,
       },
-      alumniOf: education.map((e) => ({ "@type": "EducationalOrganization", name: e.context })),
-      knowsAbout: stack.flatMap((s) => s.items),
+      alumniOf: education.map((e) => ({ "@type": "EducationalOrganization", name: e.school, url: e.url })),
+      knowsAbout: stackGroups.flatMap((group) => group.items),
     },
   };
 }

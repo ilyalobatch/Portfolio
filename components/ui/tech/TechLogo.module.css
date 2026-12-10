@@ -1,0 +1,26 @@
+/* Logos are Simple Icons drawn as masks, so they take any colour: --logo-color (set inline: the brand colour), or
+   --tint when a parent wants another one. */
+.logo {
+  display: inline-block;
+  flex: none;
+  width: var(--size, 22px);
+  height: var(--size, 22px);
+  background: var(--tint, var(--logo-color, var(--color-soft)));
+  -webkit-mask: var(--mask) center / contain no-repeat;
+  mask: var(--mask) center / contain no-repeat;
+  transition: background 0.2s;
+}
+
+.image {
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  object-fit: contain;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}

@@ -1,0 +1,53 @@
+/* Design tokens: the legacy site's palette (Poppins, deep navy, violet, green → pink) and shared motion curves.
+   Components use these through var(); nothing else defines colours. */
+:root {
+  /* Colours */
+  --color-ink: #050816; /* page background */
+  --color-panel: #151030; /* buttons, crests, deep panels */
+  --color-panel-deep: #100d25;
+  --color-card: #1d1836;
+  --color-muted: #aaa6c3; /* secondary text */
+  --color-soft: #dfd9ff; /* body text on dark panels */
+  --color-body: #c9c4e6; /* long-form paragraphs */
+  --color-violet: #915eff;
+  --color-violet-hover: #7f4bf0; /* filled buttons: white text passes AA */
+  --color-violet-press: #6d3ae0;
+  --color-violet-strong: #7c3aed; /* portrait ring */
+  --color-violet-deep: #5a2ed0;
+  --color-green: #00cea8;
+  --color-green-deep: #0a8f86;
+  --color-pink: #bf61ff;
+  --color-amber: #f5af19;
+  --color-error: #ff8fa3;
+
+  /* Lines and tints */
+  --line-violet: rgb(145 94 255 / 0.3);
+  --line-violet-soft: rgb(145 94 255 / 0.2);
+  --tint-violet: rgb(145 94 255 / 0.14);
+  --glass: rgb(16 13 37 / 0.66);
+
+  --gradient-brand: linear-gradient(90.13deg, var(--color-green) 1.9%, var(--color-pink) 97.5%);
+  --gradient-violet: linear-gradient(135deg, var(--color-violet), var(--color-violet-deep));
+  --gradient-green: linear-gradient(135deg, var(--color-green), var(--color-green-deep));
+  --shadow-card: 0px 35px 120px -15px #211e35;
+
+  /* Layout */
+  --page-max: 80rem;
+  --page-gutter: clamp(24px, 4.5vw, 64px);
+  --nav-offset: 90px;
+  --radius-panel: 22px;
+
+  /* Type */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  --slide: 64px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --slide: 28px;
+  }
+}

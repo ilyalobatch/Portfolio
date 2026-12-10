@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { profile, site } from "@/lib/content";
+import { profile, site } from "@/content";
 
 export const dynamic = "force-static";
 
@@ -10,11 +10,11 @@ export default function manifest(): MetadataRoute.Manifest {
     description: site.description,
     start_url: "/",
     display: "browser",
-    background_color: "#0b0d12",
-    theme_color: "#0b0d12",
+    background_color: site.themeColor,
+    theme_color: site.themeColor,
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
-      { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { src: "/apple-icon.png", sizes: "180x180", type: "image/png" },
     ],
   };
 }

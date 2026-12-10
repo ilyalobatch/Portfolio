@@ -1,0 +1,34 @@
+.button {
+  display: inline-flex;
+  border: 0;
+  cursor: pointer;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 32px;
+  border-radius: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-panel);
+  box-shadow: 0 4px 6px -1px var(--color-ink);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.button:hover {
+  background: #1f1847;
+  transform: translateY(-1px);
+}
+
+.button svg {
+  font-size: 17px;
+}
+
+/* A shade darker than the brand violet, so white text passes WCAG AA (5:1). */
+.primary {
+  background: var(--color-violet-hover);
+}
+
+.primary:hover {
+  background: var(--color-violet-press);
+}

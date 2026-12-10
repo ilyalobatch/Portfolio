@@ -1,0 +1,35 @@
+.now {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #05140f;
+  background: var(--color-green);
+}
+
+.context {
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--color-muted);
+}
+
+/* The company's name links to its project card. */
+.context a {
+  font-weight: 600;
+  color: var(--color-soft);
+  text-decoration: underline;
+  text-decoration-color: rgb(145 94 255 / 0.5);
+  text-underline-offset: 3px;
+}
+
+.context a:hover {
+  color: #fff;
+  text-decoration-color: var(--color-violet);
+}
+
+/* Scoped to the row so it wins over the logo row's own gap whatever the stylesheet order. */
+.role .tags {
+  gap: 8px;
+  margin-top: 12px;
+}

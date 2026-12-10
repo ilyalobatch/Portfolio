@@ -1,0 +1,163 @@
+/* ---------- Motion ----------
+   Two declarative systems, both driven by data attributes that server components render (components/motion):
+
+   1. data-intro="<type>" + --delay: the load sequence (hero, nav). Pure CSS keyframes, so it plays without JavaScript
+      and before hydration; "both" fill keeps the element hidden until its delay ends.
+   2. data-anim="<type>": scroll entrances. Everything is visible by default. MotionObserver (client) marks elements
+      that start below the fold data-motion="waiting" (hidden), then "in" as they scroll into view (with an automatic
+      stagger), and removes the attribute when the entrance is over so the component's own transitions return.
+
+   Words: <SplitWords> wraps each word as [data-word] > span with --i (its index).
+   Timeline rows: their node, card and date carry data-tl-part. */
+
+/* ---------- 1. Load sequence ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro="fade-up"] {
+    animation: intro-fade-up 0.9s var(--ease-spring) var(--delay, 0ms) both;
+  }
+  [data-intro="fade-down"] {
+    animation: intro-fade-down 0.9s var(--ease-spring) var(--delay, 0ms) both;
+  }
+  [data-intro="zoom"] {
+    animation: intro-zoom 1s var(--ease-spring) var(--delay, 0ms) both;
+  }
+  [data-intro="blur"] {
+    animation: intro-blur 0.9s var(--ease-out) var(--delay, 0ms) both;
+  }
+  [data-intro="words"] [data-word] > span {
+    animation: intro-word 0.9s var(--ease-spring) calc(var(--delay, 0ms) + var(--i, 0) * 70ms) both;
+  }
+}
+
+@keyframes intro-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+}
+@keyframes intro-fade-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -22px, 0);
+  }
+}
+@keyframes intro-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translate3d(0, 16px, 0);
+  }
+}
+@keyframes intro-blur {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translate3d(0, 10px, 0);
+  }
+}
+@keyframes intro-word {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+/* ---------- Words (both systems) ---------- */
+[data-word] {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+[data-word] > span {
+  display: inline-block;
+}
+
+/* ---------- 2. Scroll entrances ---------- */
+[data-motion] {
+  transition:
+    opacity 0.75s var(--ease-out),
+    transform 0.9s var(--ease-spring),
+    filter 0.8s var(--ease-out);
+  transition-delay: calc(var(--delay, 0ms) + var(--stagger, 0ms));
+}
+[data-motion="waiting"] {
+  opacity: 0;
+}
+[data-motion="waiting"][data-anim="fade-up"] {
+  transform: translate3d(0, 36px, 0);
+}
+[data-motion="waiting"][data-anim="fade-down"] {
+  transform: translate3d(0, -22px, 0);
+}
+[data-motion="waiting"][data-anim="from-left"] {
+  transform: translate3d(calc(var(--slide) * -1), 0, 0);
+}
+[data-motion="waiting"][data-anim="from-right"] {
+  transform: translate3d(var(--slide), 0, 0);
+}
+[data-motion="waiting"][data-anim="zoom"] {
+  transform: scale(0.92) translate3d(0, 16px, 0);
+}
+[data-motion="waiting"][data-anim="pop"] {
+  transform: scale(0.55);
+}
+[data-motion="waiting"][data-anim="blur"] {
+  filter: blur(12px);
+  transform: translate3d(0, 10px, 0);
+}
+
+/* Headings: the words rise one by one from behind a mask. */
+[data-motion][data-anim="words"] {
+  opacity: 1;
+}
+[data-motion][data-anim="words"] [data-word] > span {
+  transition:
+    transform 0.9s var(--ease-spring),
+    opacity 0.6s var(--ease-out);
+  transition-delay: calc(var(--delay, 0ms) + var(--stagger, 0ms) + var(--i, 0) * 70ms);
+}
+[data-motion="waiting"][data-anim="words"] [data-word] > span {
+  transform: translate3d(0, 105%, 0);
+  opacity: 0;
+}
+
+/* Timeline rows: the node pops onto the rail, then the card slides in and the date follows. */
+[data-motion][data-anim="tl"] {
+  opacity: 1;
+}
+[data-motion][data-anim="tl"] > [data-tl-part] {
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.9s var(--ease-spring);
+  transition-delay: calc(var(--delay, 0ms) + var(--stagger, 0ms) + var(--offset, 0ms));
+}
+[data-anim="tl"] > [data-tl-part="card"] {
+  --offset: 90ms;
+}
+[data-anim="tl"] > [data-tl-part="date"] {
+  --offset: 160ms;
+}
+[data-motion="waiting"][data-anim="tl"] > [data-tl-part="node"] {
+  opacity: 0;
+  transform: scale(0.3);
+}
+[data-motion="waiting"][data-anim="tl"] > [data-tl-part="card"] {
+  opacity: 0;
+  transform: translate3d(32px, 0, 0);
+}
+[data-motion="waiting"][data-anim="tl"] > [data-tl-part="date"] {
+  opacity: 0;
+  transform: translate3d(-16px, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion],
+  [data-motion] [data-word] > span,
+  [data-motion] > [data-tl-part] {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

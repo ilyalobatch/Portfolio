@@ -1,0 +1,36 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px 8px 10px;
+  border-radius: 12px;
+  background: rgb(5 8 22 / 0.55);
+  border: 1px solid rgb(145 94 255 / 0.18);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    background 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--brand, var(--color-violet));
+  transform: translateY(-2px);
+  background: rgb(21 16 48 / 0.85);
+}
+
+/* Muted until hovered, then the brand colour. */
+.logo {
+  --tint: #cfc9f2;
+}
+
+.chip:hover .logo {
+  --tint: var(--brand);
+}

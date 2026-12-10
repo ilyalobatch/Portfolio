@@ -1,0 +1,32 @@
+.clients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.client {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #121026;
+  background: #fff;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.client:hover,
+.client:focus-visible {
+  transform: translateY(-2px);
+}
+
+.client img {
+  width: auto;
+  height: 100%;
+  max-width: 110px;
+  object-fit: contain;
+}

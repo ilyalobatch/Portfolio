@@ -1,0 +1,30 @@
+.eyebrow {
+  font-size: clamp(14px, 1.4vw, 18px);
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.eyebrow svg {
+  margin-right: 9px;
+  color: var(--color-violet);
+}
+
+.heading {
+  font-weight: 900;
+  font-size: clamp(30px, 5.4vw, 60px);
+  line-height: 1.15;
+}
+
+.lead {
+  max-width: 48rem;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 30px;
+  color: var(--color-muted);
+}
+
+.compact {
+  font-size: 15px;
+  line-height: 1.7;
+}

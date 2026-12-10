@@ -1,0 +1,48 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.value {
+  display: block;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.label {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+
+@media (max-width: 760px) {
+  .stats {
+    gap: 6px;
+  }
+
+  .stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 11px;
+  }
+
+  /* Scoped to the tile so it wins over the tile's own size whatever the stylesheet order. */
+  .stat .icon {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+}

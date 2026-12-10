@@ -1,0 +1,197 @@
+.direct {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* "Or reach me directly", with a hairline running to the edge. */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 2px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgb(145 94 255 / 0.22);
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+/* A channel row, in its brand colour (--brand → --brand-2): the tile, a glow from the left on hover, the pill. */
+.row {
+  --brand: var(--color-violet);
+  --brand-2: var(--color-violet-deep);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 1px solid var(--line-violet-soft);
+  border-radius: 14px;
+  background: rgb(5 8 22 / 0.55);
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    transform 0.3s var(--ease-spring);
+}
+
+.email {
+  --brand: var(--color-violet);
+  --brand-2: var(--color-violet-deep);
+  --pill: var(--color-violet-hover);
+}
+
+.linkedin {
+  --brand: #2d8cff;
+  --brand-2: #0a66c2;
+  --pill: #0a66c2; /* the deeper blue: white text passes AA */
+}
+
+.telegram {
+  --brand: #37bbfe;
+  --brand-2: #1e96c8;
+  --pill-text: var(--color-ink); /* light blue: dark text passes AA */
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 160% at 0% 50%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.row:hover,
+.row:focus-visible {
+  border-color: var(--brand);
+  transform: translateX(3px);
+}
+
+.row:hover::before,
+.row:focus-visible::before {
+  opacity: 1;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Two classes, to win over IconTile's own violet. */
+.row .tile {
+  position: relative;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 8px 20px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+
+.text {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.caption {
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--color-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The action pill: "Copy" / "Open"; filled with the brand colour on hover, green once copied. */
+.action {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid rgb(145 94 255 / 0.25);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.05);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-soft);
+  white-space: nowrap;
+  transition:
+    color 0.25s,
+    background 0.25s,
+    border-color 0.25s;
+}
+
+.action svg {
+  vertical-align: -0.2em;
+  transition: transform 0.25s;
+}
+
+.row:hover .action,
+.row:focus-visible .action {
+  border-color: transparent;
+  background: var(--pill, var(--brand));
+  color: var(--pill-text, #fff);
+}
+
+.row:hover .action svg {
+  transform: translate(2px, -2px);
+}
+
+/* After the hover rule, so a hovered row still shows it. */
+.row.copied .action {
+  border-color: transparent;
+  background: var(--color-green);
+  color: #05140f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row:hover,
+  .row:focus-visible {
+    transform: none;
+  }
+}
+
+/* Phones: the pills show only their icon, so the address fits; the word stays for screen readers. */
+@media (max-width: 760px) {
+  .row {
+    padding: 12px 12px 12px 14px;
+  }
+  .caption {
+    font-size: 12px;
+  }
+  .action {
+    gap: 0;
+    padding: 8px;
+  }
+  .action svg {
+    font-size: 15px;
+  }
+  .actionText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}

@@ -1,8 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { profile, site } from "@/lib/content";
-import "./globals.css";
+import { Footer } from "@/components/layout/Footer";
+import { Nav } from "@/components/layout/nav/Nav";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { SkipLink } from "@/components/layout/SkipLink";
+import { MotionObserver } from "@/components/motion/MotionObserver";
+import { IconSprite } from "@/components/ui/icon/Icon";
+import { Toaster } from "@/components/ui/toast/Toaster";
+import { profile, site } from "@/content";
+import { poppins } from "@/lib/fonts";
+import "@/styles/tokens.css";
+import "@/styles/base.css";
+import "@/styles/motion.css";
 
-// Built by app/og.png/route.tsx.
+// Built by app/og.png/route.tsx. Favicons come from app/icon.svg, app/icon.png and app/apple-icon.png.
 const shareImage = { url: "/og.png", width: 1200, height: 630, alt: `${profile.name}, ${profile.role}` };
 
 export const metadata: Metadata = {
@@ -31,22 +41,27 @@ export const metadata: Metadata = {
     description: site.headline,
     images: [shareImage],
   },
-  icons: {
-    icon: { url: "/icon.svg", type: "image/svg+xml" },
-    apple: "/apple-touch-icon.png",
-  },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0d12",
+  themeColor: site.themeColor,
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={poppins.variable}>
+      <body>
+        <IconSprite />
+        <SkipLink />
+        <ScrollProgress />
+        <Nav />
+        {children}
+        <Footer />
+        <Toaster />
+        <MotionObserver />
+      </body>
     </html>
   );
 }

@@ -1,0 +1,414 @@
+/* The shared timeline (experience, education): date | rail with a node | card.
+   The rail fills down to a line 62% of the way down the screen and each node lights up as the fill reaches it. Both
+   are CSS scroll-driven animations (bottom of this file); without them, or with reduced motion, the rail is full and
+   every node is lit. */
+
+/* 1 while a row is lit. The rows animate it with the scroll and their parts respond through style queries (the
+   "unlit" block below), so the parts still transition. Lit is the default: rows are unlit only where it runs. */
+@property --tl-lit {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.timeline {
+  --date-col: 78px;
+  --node: 42px;
+  --gap: 16px;
+  --rail-x: calc(var(--date-col) + var(--gap) + var(--node) / 2);
+  --pen: 62%; /* the fill reaches this far down the screen */
+  position: relative;
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+  /* The track: a faint line that fades out at both ends. */
+  background: linear-gradient(
+      180deg,
+      rgb(145 94 255 / 0),
+      rgb(145 94 255 / 0.26) 28px,
+      rgb(145 94 255 / 0.26) calc(100% - 28px),
+      rgb(145 94 255 / 0)
+    )
+    calc(var(--rail-x) - 1px) 0 / 2px 100% no-repeat;
+}
+
+/* The fill (one gradient over the whole rail, revealed from the top) and its glowing head. */
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--rail-x) - 5px);
+  width: 10px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgb(145 94 255 / 0.7));
+}
+
+.timeline::before {
+  background: linear-gradient(180deg, var(--color-green), var(--color-violet) 55%, var(--color-pink)) center / 2px 100%
+    no-repeat;
+}
+
+.timeline::after {
+  background: radial-gradient(
+      circle 5px at 50% calc(100% - 5px),
+      #fff 0 2px,
+      var(--color-pink) 3px,
+      rgb(191 97 255 / 0) 5px
+    )
+    no-repeat;
+}
+
+/* ---------- Rows ---------- */
+.item,
+.milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--date-col) var(--node) minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+}
+
+.date {
+  padding-top: 5px;
+  text-align: right;
+  line-height: 1.15;
+}
+
+.year {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #fff;
+  transition: color 0.4s;
+}
+
+.range {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/* ---------- Node ---------- */
+.node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  font-size: 19px; /* the icon */
+  color: #fff;
+  background: var(--gradient-violet);
+  box-shadow:
+    0 0 0 4px rgb(145 94 255 / 0.16),
+    0 0 24px rgb(145 94 255 / 0.5);
+  transition:
+    color 0.4s,
+    background 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s,
+    filter 0.4s,
+    transform 0.35s var(--ease-spring);
+}
+
+/* A logo or crest on its own colour (white unless the row sets --seal). */
+.seal {
+  border: 0;
+  background: var(--seal, #fff);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 7px rgb(145 94 255 / 0.3),
+    0 0 26px rgb(145 94 255 / 0.5);
+}
+
+.seal img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+}
+
+.item:hover .node,
+.item:focus-within .node {
+  transform: scale(1.1);
+}
+
+/* Still going: a slow green pulse around the node. */
+@media (prefers-reduced-motion: no-preference) {
+  .ongoing .node::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1.5px solid var(--color-green);
+    border-radius: 50%;
+    animation: pulse 2.6s var(--ease-out) infinite;
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* ---------- Card ---------- */
+.card {
+  padding: 16px 20px 18px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+/* The panel's border: faint until the row is hovered. */
+.item .card::before {
+  opacity: 0.45;
+  transition: opacity 0.3s;
+}
+
+.item:hover .card,
+.item:focus-within .card {
+  transform: translateX(5px);
+}
+
+.item:hover .card::before,
+.item:focus-within .card::before {
+  opacity: 1;
+}
+
+/* The connector from the node to its card. */
+.card::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--node) / 2 - 1px);
+  left: calc(var(--gap) * -1);
+  width: var(--gap);
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-violet), rgb(145 94 255 / 0.35));
+  transition: background 0.4s;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* The period inside the card. The date column is hidden from screen readers and from phones, so this is read by
+   screen readers everywhere and shown on phones only. */
+.when {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.points {
+  margin: 10px 0 0 18px;
+  list-style: circle;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #c9c4e6;
+}
+
+/* ---------- Milestone (a turning point between rows) ---------- */
+.milestone {
+  align-items: center;
+  padding: 2px 0;
+}
+
+.milestone .year {
+  font-size: 16px;
+  color: var(--color-green);
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-green);
+  border-radius: 3px;
+  background: var(--color-green);
+  box-shadow: 0 0 16px rgb(0 206 168 / 0.7);
+  transform: rotate(45deg);
+  transition:
+    background 0.4s,
+    box-shadow 0.4s;
+}
+
+.note {
+  padding: 10px 14px;
+  border: 1px dashed rgb(0 206 168 / 0.35);
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.noteTitle {
+  display: block;
+  font-size: 14px;
+  color: #fff;
+}
+
+/* ---------- Unlit: before the fill reaches the row ---------- */
+@container style(--tl-lit: 0) {
+  .year {
+    color: var(--color-muted);
+  }
+  .node {
+    border-color: rgb(145 94 255 / 0.4);
+    color: var(--color-muted);
+    background: var(--color-panel);
+    box-shadow: none;
+  }
+  .seal {
+    background: var(--seal, #fff);
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.3);
+    filter: grayscale(0.85) brightness(0.75);
+  }
+  .card::after {
+    background: rgb(145 94 255 / 0.26);
+  }
+  .dot {
+    background: var(--color-ink);
+    box-shadow: none;
+  }
+}
+
+/* ---------- Scroll-driven fill ----------
+   Insetting the view to the --pen line (62% from the top, 38% from the bottom) makes "cover" progress mean "how far
+   past that line": 0 when the top of the box reaches it, 100% when the bottom does. Longhands throughout, because the
+   `animation` shorthand resets animation-timeline. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline {
+      view-timeline-name: --tl-rail;
+      view-timeline-axis: block;
+      view-timeline-inset: var(--pen) calc(100% - var(--pen));
+    }
+
+    .timeline::before,
+    .timeline::after {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --tl-rail;
+    }
+
+    .timeline::before {
+      animation-name: rail-fill;
+    }
+
+    .timeline::after {
+      animation-name: rail-head;
+    }
+
+    /* A row lights as the line crosses its node's centre: half a node below the row's top for cards, the middle of
+       the row for milestones. */
+    .item,
+    .milestone {
+      animation-name: lit;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view(var(--pen) calc(100% - var(--pen)));
+    }
+
+    .item {
+      animation-range-start: cover calc(var(--node) / 2);
+      animation-range-end: cover calc(var(--node) / 2 + 1px);
+    }
+
+    .milestone {
+      animation-range-start: cover 50%;
+      animation-range-end: cover calc(50% + 1px);
+    }
+  }
+}
+
+/* Negative side insets leave room for the glow. */
+@keyframes rail-fill {
+  from {
+    clip-path: inset(0 -12px 100% -12px);
+  }
+  to {
+    clip-path: inset(0 -12px 0 -12px);
+  }
+}
+
+/* The head rides the bottom of a rail-high box that slides down; the part above the rail is clipped away. */
+@keyframes rail-head {
+  from {
+    transform: translateY(-100%);
+    clip-path: inset(100% -12px -12px -12px);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 -12px -12px -12px);
+  }
+}
+
+@keyframes lit {
+  from {
+    --tl-lit: 0;
+  }
+  to {
+    --tl-lit: 1;
+  }
+}
+
+/* ---------- Phones: the rail moves to the left edge and the date goes into the card ---------- */
+@media (max-width: 760px) {
+  .timeline {
+    --node: 34px;
+    --gap: 12px;
+    --rail-x: calc(var(--node) / 2);
+  }
+
+  .item,
+  .milestone {
+    grid-template-columns: var(--node) minmax(0, 1fr);
+  }
+
+  .date {
+    display: none;
+  }
+
+  .when {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin-top: 2px;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-violet);
+  }
+
+  .node {
+    font-size: 16px;
+  }
+
+  .card {
+    padding: 14px 16px 16px;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "portrait": {
+    "source": "assets/portrait.png",
+    "outDir": "public/images",
+    "name": "portrait",
+    "widths": [256, 384, 512, 640]
+  },
+  "screenshots": {
+    "sourceDir": "assets/projects",
+    "outDir": "public/projects",
+    "widths": [640, 960, 1280],
+    "width": 1280,
+    "height": 698
+  }
+}

@@ -1,0 +1,83 @@
+.form {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  margin-top: 26px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.labelIcon {
+  margin-right: 7px;
+  color: var(--color-violet);
+}
+
+.control {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-panel);
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  resize: vertical;
+}
+
+.control::placeholder {
+  color: var(--color-muted);
+}
+
+.control[aria-invalid="true"] {
+  box-shadow: 0 0 0 1px var(--color-error);
+}
+
+/* The violet ring replaces the page's focus outline on fields (also for mouse focus, as typing follows). */
+.control:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-violet);
+}
+
+.error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-error);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.send {
+  border: 0;
+  cursor: pointer;
+}
+
+.send[aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.status {
+  flex: 1 1 240px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-error);
+}
+
+/* Off screen rather than display: none, which some bots skip. */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

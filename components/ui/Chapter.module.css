@@ -1,0 +1,40 @@
+.chapter {
+  position: relative;
+  max-width: var(--page-max);
+  min-height: 100svh;
+  margin: 0 auto;
+  /* A section can set --chapter-top / --chapter-bottom on itself to change its padding. */
+  padding: var(--chapter-top, 120px) var(--page-gutter) var(--chapter-bottom, 80px);
+}
+
+/* One narrow column, vertically centred; the other side belongs to the particle shape. */
+.column {
+  display: grid;
+  grid-template-columns: minmax(0, var(--column-width));
+  gap: 22px;
+  align-content: center;
+  min-height: calc(100svh - 200px);
+}
+
+.right {
+  justify-content: end;
+}
+
+.narrow {
+  --column-width: 620px;
+}
+
+.wide {
+  --column-width: 680px;
+}
+
+@media (max-width: 760px) {
+  .chapter {
+    --chapter-top: 100px;
+  }
+  .column {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+    min-height: 0;
+  }
+}

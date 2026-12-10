@@ -1,0 +1,40 @@
+.panel {
+  position: relative;
+  border-radius: var(--radius-panel);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+}
+
+/* The 1px gradient border, drawn as a masked ring so the glass shows through. */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient-brand);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.soft::before {
+  background: rgb(145 94 255 / 0.28);
+}
+
+.padded {
+  padding: 30px;
+}
+
+@media (max-width: 760px) {
+  .panel {
+    background: rgb(16 13 37 / 0.82);
+  }
+  .padded {
+    padding: 22px;
+  }
+}

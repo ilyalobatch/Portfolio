@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ui } from "@/content";
+import { MAIN_ID } from "@/lib/anchors";
+import styles from "./not-found.module.css";
 
 export const metadata: Metadata = {
-  title: "Page not found",
+  title: ui.notFound.heading,
   robots: { index: false },
 };
 
 export default function NotFound() {
+  const copy = ui.notFound;
   return (
-    <main id="main" className="glow grid min-h-dvh place-items-center px-6 text-center">
+    <main id={MAIN_ID} tabIndex={-1} className={styles.page}>
       <div>
-        <p className="font-mono text-xs tracking-[0.2em] text-accent-soft uppercase">404</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          This page doesn&apos;t exist
-        </h1>
-        <p className="mt-4 text-muted">The link may be old, or the address has a typo.</p>
-        <Link
-          href="/"
-          className="mt-8 inline-block rounded-lg bg-accent-strong px-5 py-3 text-sm font-medium text-white transition hover:bg-accent-strong/85"
-        >
-          Back to the homepage
+        <p className={styles.eyebrow}>{copy.eyebrow}</p>
+        <h1 className={styles.heading}>{copy.heading}</h1>
+        <p className={styles.text}>{copy.text}</p>
+        <Link href="/" className={styles.action}>
+          {copy.action}
         </Link>
       </div>
     </main>

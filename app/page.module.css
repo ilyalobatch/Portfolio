@@ -1,0 +1,7 @@
+/* Above the fixed particle canvas; slide-ins never cause sideways scrolling. */
+.main {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+  outline: none;
+}

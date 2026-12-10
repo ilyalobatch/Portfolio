@@ -1,0 +1,41 @@
+/* The live region: always in the page (an empty one is silent), pinned bottom-right. */
+.region {
+  position: fixed;
+  right: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 100;
+  max-width: min(360px, calc(100vw - 40px));
+  pointer-events: none;
+}
+
+/* The toast slides up from below the screen edge and back. */
+.toast {
+  padding: 14px 18px;
+  border-radius: 8px;
+  /* A shade deeper than --color-violet, so white text passes WCAG AA (5:1). */
+  background: var(--color-violet-hover);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+  font-weight: 500;
+  color: #fff;
+  translate: 0 calc(100% + 40px);
+  visibility: hidden;
+  transition:
+    translate 0.4s var(--ease-spring),
+    visibility 0.4s;
+}
+
+.visible {
+  translate: 0 0;
+  visibility: visible;
+}
+
+.toast .icon {
+  margin-right: 8px;
+  vertical-align: -0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}
