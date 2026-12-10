@@ -18,9 +18,16 @@ const NO_IDLE_DELAY_MS = 200;
 
 type NavigatorWithConnection = Navigator & { connection?: { saveData?: boolean } };
 
-/** WebGL 2 on real graphics hardware (not a slow software fallback), and no data saver. */
-function canRender(): boolean {
-  if ((navigator as NavigatorWithConnection).connection?.saveData) return false;
+/** Free checks only (no WebGL context): data saver is off and the browser has WebGL 2 at all. */
+function mayRender(): boolean {
+  return !(navigator as NavigatorWithConnection).connection?.saveData && typeof WebGL2RenderingContext !== "undefined";
+}
+
+/**
+ * WebGL 2 on real graphics hardware, not a slow software fallback. Creating the test context can take hundreds of
+ * milliseconds on machines without a GPU, so this runs only after load and idle, never during hydration.
+ */
+function hasFastWebGL(): boolean {
   const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
   gl?.getExtension("WEBGL_lose_context")?.loseContext(); // free the test context right away
   return gl !== null;
@@ -56,10 +63,11 @@ export function ParticleField({ orbit, roleCount, projectCount }: ParticleFieldP
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    // Decided at once, so the phone stages collapse before anyone scrolls to them when there will be no field.
+    // Without the field the phone stages collapse (html.no-particles): at once when it's certain from free checks,
+    // otherwise as soon as the deferred checks fail.
     const root = document.documentElement;
     const withoutField = () => root.classList.add(NO_PARTICLES_CLASS);
-    if (!canRender()) {
+    if (!mayRender()) {
       withoutField();
       return () => root.classList.remove(NO_PARTICLES_CLASS);
     }
@@ -67,6 +75,7 @@ export function ParticleField({ orbit, roleCount, projectCount }: ParticleFieldP
     let stop: (() => void) | undefined;
 
     const start = async () => {
+      if (!hasFastWebGL()) return withoutField();
       const { startParticleField } = await import("./engine");
       if (disposed) return;
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
