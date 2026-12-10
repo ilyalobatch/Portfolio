@@ -1,13 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- small static logos; the static export can't optimise images */
 import { anim, type AnimType } from "@/components/motion/anim";
-import { tech, type TechName } from "@/content/tech";
+import { tech, techLogoFile, type TechName } from "@/content/tech";
 import { cn, cssVars } from "@/lib/css";
 import styles from "./TechLogo.module.css";
 
-export const techLogoSrc = (name: TechName) => {
-  const { file } = tech[name];
-  return `/logos/${file.includes(".") ? file : `${file}.svg`}`;
-};
+export const techLogoSrc = (name: TechName) => `/logos/${techLogoFile(name)}`;
 
 interface TechLogoProps {
   name: TechName;

@@ -47,3 +47,9 @@ export const tech = {
 } as const satisfies Record<string, TechLogo>;
 
 export type TechName = keyof typeof tech;
+
+/** A tool's logo file name in public/logos: a name with an extension is used as is, any other is an SVG. */
+export const techLogoFile = (name: TechName): string => {
+  const { file } = tech[name];
+  return file.includes(".") ? file : `${file}.svg`;
+};

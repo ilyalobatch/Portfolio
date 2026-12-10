@@ -168,6 +168,7 @@ export function ContactForm({ recipient }: ContactFormProps) {
           {problem}
         </p>
       </div>
+      <p className={styles.privacy}>{contactForm.privacy}</p>
     </form>
   );
 }

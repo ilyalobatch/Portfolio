@@ -76,6 +76,8 @@ export const ui = {
   skipLink: "Skip to content",
   /** The nav's landmark name ("Sections navigation"). */
   navLabel: "Sections",
+  /** The phone menu button, closed and open. */
+  menu: { open: "Menu", close: "Close" },
   homeLabel: "Back to the top",
   newTab: "opens in a new tab",
   footer: "Built with Next.js and three.js",
@@ -84,5 +86,12 @@ export const ui = {
     heading: "This page doesn't exist",
     text: "The link may be old, or the address has a typo.",
     action: "Back to the homepage",
+  },
+  error: {
+    eyebrow: "Error",
+    heading: "Something went wrong",
+    text: "The page hit an unexpected problem. Trying again usually fixes it.",
+    retry: "Try again",
+    home: "Back to the homepage",
   },
 };

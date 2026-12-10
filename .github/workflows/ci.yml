@@ -21,6 +21,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run format:check
+      - run: npm test
       - run: npm run build
       # Fails the run if performance, accessibility, SEO or page weight drop below lighthouserc.json.
       - name: Lighthouse

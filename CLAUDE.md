@@ -116,9 +116,17 @@ assets/              image sources for `npm run images` (not deployed)
   headers on every page, including a Content-Security-Policy. Anything that loads from a new origin (scripts, fetch,
   fonts, workers, wasm) needs its origin added to the CSP, or it will be blocked in production but not in `npm run dev`.
 
+## Tests
+
+- `npm test` (Vitest, `tests/`) covers the helpers in `lib/` (periods, anchors, text, css) and checks the content is
+  consistent: every tool has a logo file, every project has its logo and screenshot, role/project links and
+  milestones point at real entries, derived numbers and the JSON-LD are right. `npm run check` runs them.
+- Add a test when you add a helper or a new kind of content rule.
+
 ## CI
 
-- `.github/workflows/ci.yml` runs lint, typecheck, format check, build and Lighthouse CI on pushes and PRs.
+- `.github/workflows/ci.yml` runs lint, typecheck, format check, tests, build and Lighthouse CI on pushes and PRs.
+- `.github/dependabot.yml` opens weekly dependency PRs (minor and patch grouped; TypeScript and ESLint majors skipped).
 - `lighthouserc.json` holds the budget (mobile): performance ≥ 0.9, accessibility/best practices/SEO ≥ 0.95,
   LCP ≤ 2.5 s, CLS ≤ 0.1. Reports go to `.lighthouseci/` (gitignored), never to public storage.
 

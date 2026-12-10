@@ -49,6 +49,8 @@ export const contactForm = {
   fields,
   /** Hidden from people and screen readers; bots that fill it in get a success message and nothing is sent. */
   honeypot: { name: "company", label: "Company" },
+  /** A line under the button: what the details are used for. */
+  privacy: "Your name and email are used only to reply to your message.",
   submit: { idle: "Send", sending: "Sending…", icon: "send" } satisfies {
     idle: string;
     sending: string;
