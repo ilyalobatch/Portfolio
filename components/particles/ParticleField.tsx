@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { OrbitRing } from "@/content/types";
+import { GL_CLASS, NO_PARTICLES_CLASS } from "./engine/constants";
 import styles from "./ParticleField.module.css";
 
 interface ParticleFieldProps {
@@ -55,23 +56,31 @@ export function ParticleField({ orbit, roleCount, projectCount }: ParticleFieldP
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Decided at once, so the phone stages collapse before anyone scrolls to them when there will be no field.
+    const root = document.documentElement;
+    const withoutField = () => root.classList.add(NO_PARTICLES_CLASS);
+    if (!canRender()) {
+      withoutField();
+      return () => root.classList.remove(NO_PARTICLES_CLASS);
+    }
     let disposed = false;
     let stop: (() => void) | undefined;
 
     const start = async () => {
-      if (!canRender()) return;
       const { startParticleField } = await import("./engine");
       if (disposed) return;
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       stop = startParticleField(canvas, { orbit, roleCount, projectCount, reducedMotion });
+      if (!root.classList.contains(GL_CLASS)) withoutField(); // the engine couldn't start (no usable WebGL 2)
     };
     // If the engine chunk fails to load, the page simply goes without the field.
-    const cancel = afterLoadAndIdle(() => void start().catch(() => {}));
+    const cancel = afterLoadAndIdle(() => void start().catch(withoutField));
 
     return () => {
       disposed = true;
       cancel();
       stop?.();
+      root.classList.remove(NO_PARTICLES_CLASS);
     };
   }, [orbit, roleCount, projectCount]);
 

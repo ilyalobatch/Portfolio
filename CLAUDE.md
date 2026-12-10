@@ -83,6 +83,10 @@ assets/              image sources for `npm run images` (not deployed)
   (a step per role), browser windows (one per project), graduation cap, paper plane. Counts come from the content.
 - The hero rings follow the `[data-orbit]` element and its CSS `--R1`; the inner ring uses `ORBIT_INNER_RATIO`
   (`components/sections/hero/orbit.ts`), shared with the CSS.
+- Phones (≤ 760px, `PHONE_MAX_WIDTH`): every chapter but the hero starts with an empty stage (`data-particle-stage`,
+  rendered by `<Chapter>`, 230px) and `engine/stage.ts` fits that chapter's shape into it every frame, so no shape sits
+  behind text; the hero's orbit moves above its text. The stages are reserved in CSS (no layout shift) and collapse
+  under `html.no-particles` when the field can't run.
 - Hovering `[data-particle-role]` / `[data-particle-project]` lights that step / window.
 - Rendering pauses in hidden tabs; resolution drops to 1× if the first seconds run below 45 fps. No allocations in
   the frame loop.

@@ -8,10 +8,20 @@ export const CHAPTER_SELECTOR = "section[data-chapter]";
 export const ROLE_ATTRIBUTE = "data-particle-role";
 export const PROJECT_ATTRIBUTE = "data-particle-project";
 
+/**
+ * Phones: each chapter starts with an empty stage (rendered by <Chapter>, shown at the phone breakpoint) where its
+ * shape sits, so no shape is ever behind text.
+ */
+export const STAGE_ATTRIBUTE = "data-particle-stage";
+/** The share of its stage a shape may fill. */
+export const STAGE_FILL = 0.88;
+
 /** Set on <html> while the field runs; the hero's CSS fades its dashed orbit guides, as the particle rings take over. */
 export const GL_CLASS = "gl";
+/** Set on <html> when the field can't run (data saver, no WebGL 2): the CSS collapses the empty stages. */
+export const NO_PARTICLES_CLASS = "no-particles";
 
-/** At or below this width (the phone breakpoint in CSS), shapes sit behind the text, smaller and dimmer. */
+/** At or below this width (the phone breakpoint in CSS), each shape sits in its chapter's stage. */
 export const PHONE_MAX_WIDTH = 760;
 /** Above this width the project windows sit beside the project list; below it, behind it. */
 export const SIDE_WINDOWS_MIN_WIDTH = 1100;

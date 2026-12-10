@@ -28,9 +28,25 @@
   --column-width: 680px;
 }
 
+/* Phones only: the space at the top where the particle field draws this chapter's shape (the 760px breakpoint matches
+   PHONE_MAX_WIDTH in the particle engine). Reserved from the start, so nothing moves when the field loads. */
+.stage {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .chapter {
     --chapter-top: 100px;
+  }
+  .stage {
+    display: block;
+    height: 230px;
+    margin-bottom: 14px;
+    pointer-events: none;
+  }
+  /* Without the field (data saver, no WebGL 2) the stages would be empty space. */
+  :global(.no-particles) .stage {
+    display: none;
   }
   .column {
     grid-template-columns: 1fr;

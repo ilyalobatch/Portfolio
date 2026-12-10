@@ -26,6 +26,7 @@ import {
   MORPH_BLEND,
   MORPH_RATE,
   PALETTE,
+  PHONE_MAX_WIDTH,
   POINTER_AWAY,
   SWAY,
 } from "./constants";
@@ -36,6 +37,7 @@ import { createPointerPush } from "./pointer";
 import { chooseQuality, frameRateCheck } from "./quality";
 import { createChapterScroll } from "./scroll";
 import { fragmentShader, shapeAttribute, vertexShader, type ShaderLayout } from "./shaders";
+import { createStageTracker, measureShape } from "./stage";
 import { orbitRings, particleGroups, SHAPE_BY_CHAPTER, steps, windows, type ShapeInput } from "./shapes";
 
 export interface ParticleFieldConfig {
@@ -111,7 +113,8 @@ export function startParticleField(canvas: HTMLCanvasElement, config: ParticleFi
   };
 
   const geometry = new BufferGeometry();
-  shapes.forEach((shape, slot) => geometry.setAttribute(shapeAttribute(slot), new BufferAttribute(shape(input), 3)));
+  const positions = shapes.map((shape) => shape(input));
+  positions.forEach((points, slot) => geometry.setAttribute(shapeAttribute(slot), new BufferAttribute(points, 3)));
   geometry.setAttribute(
     "aRand",
     new BufferAttribute(
@@ -152,6 +155,12 @@ export function startParticleField(canvas: HTMLCanvasElement, config: ParticleFi
   // ---------- The page ----------
   const chapterScroll = createChapterScroll(chapters.map(({ element }) => element));
   const orbitTracker = createOrbitTracker(camera);
+  const stageTracker = createStageTracker(
+    camera,
+    chapters.map(({ element }) => element),
+    positions.map(measureShape),
+  );
+  let onPhone = false;
   const focus = createHoverFocus();
   const pointer = createPointerPush(camera);
 
@@ -161,6 +170,7 @@ export function startParticleField(canvas: HTMLCanvasElement, config: ParticleFi
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    onPhone = width <= PHONE_MAX_WIDTH;
     const placed = placements(width, height);
     chapters.forEach(({ key }, slot) => {
       const { x, y, z, scale, dim } = placed[key];
@@ -205,6 +215,12 @@ export function startParticleField(canvas: HTMLCanvasElement, config: ParticleFi
     w[Math.min(i, lastSlot)] += 1 - f;
     w[Math.min(i + 1, lastSlot)] += f;
     if (layout.orbit >= 0 && w[layout.orbit] > 0) orbitTracker.track(uniforms.uOff.value[layout.orbit]);
+    // Phones: every other shape showing sits in its chapter's stage.
+    if (onPhone) {
+      for (let slot = 0; slot <= lastSlot; slot++) {
+        if (slot !== layout.orbit && w[slot] > 0) stageTracker.track(slot, uniforms.uOff.value[slot]);
+      }
+    }
 
     focus.update(uniforms.uFocus.value);
     pointer.update(uniforms.uMouse.value);

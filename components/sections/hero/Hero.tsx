@@ -15,7 +15,7 @@ const SEQUENCE = { words: 300, role: 640, tagline: 760, actions: 860, actionStep
 /** The opening chapter: who I am and what I do on the left; the portrait inside two rings of tool logos on the right. */
 export function Hero() {
   return (
-    <Chapter section="hero" layout="free" className={styles.hero}>
+    <Chapter section="hero" layout="free" stage={false} className={styles.hero}>
       <div className={styles.main}>
         <h1 id={headingId("hero")} className={styles.heading} {...intro("words", SEQUENCE.words)}>
           <SplitWords text={hero.greeting} />{" "}

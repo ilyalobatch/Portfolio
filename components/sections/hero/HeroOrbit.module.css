@@ -145,9 +145,11 @@
 }
 
 @media (max-width: 760px) {
+  /* Phones: the orbit (this chapter's particle shape) comes first, like every chapter's shape. */
   .orbit {
     --R1: 150px;
     width: 330px;
+    order: -1;
   }
   .core {
     width: 128px;

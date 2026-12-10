@@ -1,5 +1,6 @@
-// Where each chapter's shape sits on screen: opposite the text on wide screens; behind it (smaller and dimmer) on
-// phones. Units are world units at the shapes' depth; (0, 0) is the centre of the screen.
+// Where each chapter's shape sits on screen: opposite the text on wide screens. On phones each shape sits in its
+// chapter's stage (stage.ts moves it there every frame), so only its brightness matters here.
+// Units are world units at the shapes' depth; (0, 0) is the centre of the screen.
 import type { SectionKey } from "@/content/types";
 import { CAMERA, PHONE_MAX_WIDTH, SIDE_WINDOWS_MIN_WIDTH } from "./constants";
 
@@ -33,13 +34,15 @@ export function placements(width: number, height: number): Record<SectionKey, Pl
       contact: at(3.8),
     };
   }
+  // Phones: in the stages, nothing sits behind text, so every shape shows at full brightness.
+  const staged = at(0, 0, 0.5, 0.95);
   return {
     hero: rings(0.75),
-    about: at(0, 2.4, 0.55, 0.55),
-    stack: at(0, 2.4, 0.5, 0.5),
-    work: at(0, 0, 0.55, 0.45),
-    projects: at(0, 0, 0.55, 0.4, -2),
-    education: at(0, 2.6, 0.55, 0.6),
-    contact: at(0, 2.4, 0.55, 0.6),
+    about: staged,
+    stack: staged,
+    work: staged,
+    projects: staged,
+    education: staged,
+    contact: staged,
   };
 }
