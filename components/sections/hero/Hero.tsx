@@ -21,7 +21,9 @@ export function Hero() {
           <SplitWords text={hero.greeting} />{" "}
           <span className={styles.name}>
             <SplitWords text={profile.firstName} from={wordCount(hero.greeting)} />
-          </span>{" "}
+          </span>
+          {/* The visible greeting stays short; the heading still carries the full name. */}
+          <span className="sr-only"> {profile.lastName}.</span>{" "}
           <span className={styles.role} {...intro("blur", SEQUENCE.role)}>
             {profile.role}
           </span>

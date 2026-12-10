@@ -27,16 +27,38 @@
   color: var(--color-muted);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
 .action {
   display: inline-block;
-  margin-top: 32px;
   padding: 12px 28px;
+  border: 0;
   border-radius: 12px;
   font-weight: 700;
-  background: var(--color-violet);
+  cursor: pointer;
+  background: var(--color-violet-hover);
   transition: background 0.2s;
 }
 
 .action:hover {
-  background: var(--color-violet-hover);
+  background: var(--color-violet-press);
+}
+
+.secondary {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-weight: 700;
+  background: var(--color-panel);
+  transition: background 0.2s;
+}
+
+.secondary:hover {
+  background: #1f1847;
 }

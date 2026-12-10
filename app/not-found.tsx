@@ -17,9 +17,11 @@ export default function NotFound() {
         <p className={styles.eyebrow}>{copy.eyebrow}</p>
         <h1 className={styles.heading}>{copy.heading}</h1>
         <p className={styles.text}>{copy.text}</p>
-        <Link href="/" className={styles.action}>
-          {copy.action}
-        </Link>
+        <div className={styles.actions}>
+          <Link href="/" className={styles.action}>
+            {copy.action}
+          </Link>
+        </div>
       </div>
     </main>
   );

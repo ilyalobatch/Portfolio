@@ -1,9 +1,13 @@
-import { education, profile, site, stackGroups } from "@/content";
+import { education, profile, projectById, roles, site, stackGroups } from "@/content";
+import { isOngoing } from "./period";
 import { portraitImage } from "./images";
 
 // schema.org data for search engines: a profile page about one person.
 export function profileJsonLd() {
   const pageUrl = `${site.url}/`;
+  // The employer of the current role (a role at one of the listed projects), if there is one.
+  const current = roles.find((role) => role.org && isOngoing(role.period));
+  const employer = current?.org ? projectById(current.org) : undefined;
 
   return {
     "@context": "https://schema.org",
@@ -21,6 +25,7 @@ export function profileJsonLd() {
       familyName: profile.lastName,
       alternateName: profile.alternateNames,
       jobTitle: profile.role,
+      ...(employer && { worksFor: { "@type": "Organization", name: employer.name, url: employer.url } }),
       description: profile.tagline,
       url: pageUrl,
       image: `${site.url}${portraitImage().src}`,
