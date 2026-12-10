@@ -25,3 +25,9 @@ dist-ssr
 
 .env
 .vscode
+
+# Next.js
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
