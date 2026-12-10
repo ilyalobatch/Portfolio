@@ -29,7 +29,7 @@ export function placements(width: number, height: number): Record<SectionKey, Pl
       work: at(-4.2),
       // Beside the project list when there's room; otherwise behind it, pushed back and dimmed.
       projects: width > SIDE_WINDOWS_MIN_WIDTH ? at(halfWidth * 0.62, -0.1, 0.74) : at(0, -0.3, 0.72, 0.45, -3),
-      education: at(3.6, 0.1, 1, 0.95),
+      education: at(-3.6, 0.1, 1, 0.95),
       contact: at(3.8),
     };
   }

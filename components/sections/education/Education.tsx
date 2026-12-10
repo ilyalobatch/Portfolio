@@ -7,11 +7,11 @@ import { education, educationCopy } from "@/content";
 import { EducationItem } from "./EducationItem";
 import { EducationStats } from "./EducationStats";
 
-/** Education: a summary row, then the programmes on a timeline, newest first. The panel sits on the left. */
+/** Education: a summary row, then the programmes on a timeline, newest first. The panel sits on the right. */
 export function Education() {
   return (
-    <Chapter section="education" layout="left" width="wide">
-      <Panel padded {...anim("from-left")}>
+    <Chapter section="education" layout="right" width="wide">
+      <Panel padded {...anim("from-right")}>
         <SectionHeading section="education" compact />
         <EducationStats />
         <Timeline label={educationCopy.list}>
