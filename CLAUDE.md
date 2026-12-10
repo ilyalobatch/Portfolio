@@ -107,7 +107,7 @@ assets/              image sources for `npm run images` (not deployed)
   `app/apple-icon.png` (static files, so they export with their extensions).
 - The share image is a route handler named `app/og.png/route.tsx`, not `opengraph-image.tsx`: that would export a
   file without an extension, which Netlify would serve without an image content type.
-- The site URL comes from `NEXT_PUBLIC_SITE_URL` (default `https://ilya-lobach.netlify.app`). Change that one
+- The site URL comes from `NEXT_PUBLIC_SITE_URL` (default `https://illia-lobach.netlify.app`). Change that one
   variable when moving to a custom domain.
 
 ## Headers and caching

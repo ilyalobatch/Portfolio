@@ -3,7 +3,7 @@ import type { SectionCopy, SectionKey, SectionMeta } from "./types";
 
 // Site-wide settings. Set NEXT_PUBLIC_SITE_URL when the site moves to its own domain.
 export const site = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://ilya-lobach.netlify.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://illia-lobach.netlify.app").replace(/\/$/, ""),
   title: "Illia Lobach — Full-Stack Engineer",
   description:
     "Full-stack engineer: React, Next.js and TypeScript, .NET and Node.js, AI agents, MCP and integrations, e-commerce.",

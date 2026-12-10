@@ -51,7 +51,7 @@ Set these locally in `.env.local` and on Netlify under **Site settings → Envir
 NEXT_PUBLIC_EMAILJS_SERVICE_ID=
 NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=
 NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=
-NEXT_PUBLIC_SITE_URL=          # optional; defaults to https://ilya-lobach.netlify.app
+NEXT_PUBLIC_SITE_URL=          # optional; defaults to https://illia-lobach.netlify.app
 ```
 
 The contact form sends through EmailJS, loaded only when a message is sent. The template receives `from_name`,
