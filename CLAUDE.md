@@ -129,6 +129,9 @@ to email directly. A hidden `company` field is a honeypot: if it's filled, the f
 
 ## Git
 
-- `master` is the old Vite + Three.js site, still live on Netlify. Don't touch it.
-- New work goes on `redesign/nextjs`. Don't push, merge or deploy without asking.
+- `master` is the live site: Netlify builds and deploys every push to it (since 11 Dec 2026; the old Vite site is in
+  `master`'s history before `f857d3f`).
+- Work on a branch (`redesign/nextjs` or a new one) and merge into `master` when it's ready. Don't push, merge or
+  deploy without asking.
+- Pushing needs the GitHub account that owns the repo (`ilyalobatch`).
 - The GitHub repo (`ilyalobatch/Portfolio`) is **public**: never commit secrets, `.env*` files or private client details.
