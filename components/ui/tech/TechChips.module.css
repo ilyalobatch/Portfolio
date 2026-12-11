@@ -10,8 +10,9 @@
   gap: 9px;
   padding: 8px 12px 8px 10px;
   border-radius: 12px;
-  background: rgb(5 8 22 / 0.55);
-  border: 1px solid rgb(145 94 255 / 0.18);
+  /* Each chip wears its tool's brand colour from the start: a faint wash, a tinted border, the logo in full colour. */
+  background: color-mix(in srgb, var(--brand, var(--color-violet)) 11%, rgb(5 8 22 / 0.7));
+  border: 1px solid color-mix(in srgb, var(--brand, var(--color-violet)) 38%, transparent);
   font-size: 13.5px;
   font-weight: 600;
   transition:
@@ -23,14 +24,5 @@
 .chip:hover {
   border-color: var(--brand, var(--color-violet));
   transform: translateY(-2px);
-  background: rgb(21 16 48 / 0.85);
-}
-
-/* Muted until hovered, then the brand colour. */
-.logo {
-  --tint: #cfc9f2;
-}
-
-.chip:hover .logo {
-  --tint: var(--brand);
+  background: color-mix(in srgb, var(--brand, var(--color-violet)) 20%, rgb(5 8 22 / 0.8));
 }

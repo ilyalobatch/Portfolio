@@ -80,7 +80,6 @@ export const ui = {
   menu: { open: "Menu", close: "Close" },
   homeLabel: "Back to the top",
   newTab: "opens in a new tab",
-  footer: "Built with Next.js and three.js",
   notFound: {
     eyebrow: "404",
     heading: "This page doesn't exist",
